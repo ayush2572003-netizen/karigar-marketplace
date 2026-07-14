@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karigar - Global Feed</title>
+    <style>
+        body { margin: 0; padding: 20px; }
+
+        /* --- LINKEDIN STYLE GRID LAYOUT --- */
+        .feed-layout { display: grid; grid-template-columns: 280px 1fr; gap: 30px; max-width: 1100px; margin: 0 auto; align-items: start; }
+
+        /* Responsive for mobile */
+        @media (max-width: 768px) {
+            .feed-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Profile Sidebar Widget */
+        .profile-widget { padding: 25px; text-align: center; position: sticky; top: 100px; }
+        .profile-widget img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #66fcf1; margin-bottom: 15px; box-shadow: 0 0 15px rgba(102, 252, 241, 0.4); }
+        .profile-widget h3 { margin: 0 0 5px 0; font-size: 1.3em; }
+        .profile-widget p { margin: 0 0 20px 0; font-size: 0.9em; opacity: 0.8; }
+        .profile-widget hr { border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+        .profile-link-btn { display: inline-block; background: transparent; color: #66fcf1; border: 1px solid #66fcf1; padding: 8px 20px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9em; transition: all 0.3s; text-align: center; }
+        .profile-link-btn:hover { background: #66fcf1; color: #0b0c10 !important; }
+
+        /* Feed Main Area */
+        .create-post-box { padding: 20px; margin-bottom: 25px; }
+        textarea { width: 100%; height: 80px; padding: 12px; resize: none; margin-bottom: 15px; box-sizing: border-box; }
+        .post-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .post-card { padding: 25px; margin-bottom: 20px; }
+
+        /* Checkout Modal */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { padding: 30px; width: 90%; max-width: 420px; }
+        .modal-header { font-size: 1.4em; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9em; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; box-sizing: border-box; }
+        .btn-close { background: #333; color: white; border: 1px solid #555; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-close:hover { background: #444; }
+        .btn-success, .btn-primary { padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="feed-layout">
+
+    <div class="left-sidebar">
+        <div class="profile-widget">
+            <img id="sidebarAvatar" src="https://via.placeholder.com/90?text=User" alt="Avatar" onerror="this.src='https://via.placeholder.com/90?text=User'">
+            <h3 id="sidebarName">Loading...</h3>
+            <p>Karigar Artisan</p>
+            <hr>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" id="sidebarProfileBtn" class="profile-link-btn">View My Profile</a>
+                <a href="/settings" class="profile-link-btn" style="background: transparent; color: #c5c6c7; border: 1px solid #c5c6c7;">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="feed-main">
+        <div class="create-post-box">
+            <form id="createPostForm">
+                <textarea id="postCaption" placeholder="What craft are you working on today?" required></textarea>
+
+                <div class="post-controls">
+                    <div>
+                        <label for="postImage" style="font-size: 0.85em; font-weight: bold;">Upload Image:</label><br>
+                        <input type="file" id="postImage" accept="image/*" style="margin-top: 5px; font-size: 0.9em;">
+                    </div>
+                    <div>
+                        <label for="taggedProduct" style="font-size: 0.85em; font-weight: bold;">Tag a Product:</label><br>
+                        <select id="taggedProduct" style="margin-top: 5px; padding: 6px; border-radius: 4px; min-width: 150px;">
+                            <option value="">-- None --</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="postButton" style="margin-top: auto;">Post</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="feedContainer">
+            <p style="text-align: center; opacity: 0.7;">Loading feed...</p>
+        </div>
+    </div>
+</div>
+
+<div id="checkoutModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">Secure Checkout</div>
+
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(102, 252, 241, 0.2); padding: 15px; border-radius: 6px; margin-bottom: 20px;">
+            <div id="checkoutProductName" style="font-weight: bold; font-size: 1.1em;">Product Name</div>
+            <div id="checkoutProductPrice" class="price-tag" style="font-weight: bold; font-size: 1.2em; margin-top: 5px;">₹0.00</div>
+        </div>
+
+        <form id="checkoutForm">
+            <div class="form-group">
+                <label>Shipping Address</label>
+                <textarea rows="3" placeholder="Flat No, Street, City, State, PIN Code" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Mock Credit Card</label>
+                <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px;">
+                <button type="button" class="btn-close" onclick="closeCheckout()">Cancel</button>
+                <button type="submit" class="btn-success">Place Order</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/navbar.js"></script>
+<script src="/js/feed.js"></script>
+</body>
+</html>

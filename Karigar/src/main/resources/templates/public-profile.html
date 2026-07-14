@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Karigar Shop</title>
+    <link rel="stylesheet" href="/css/public-profile.css">
+</head>
+<body>
+
+<div style="text-align: right; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd;">
+    <label for="viewerUserId">Viewing as User ID:</label>
+    <input type="number" id="viewerUserId" placeholder="Your ID" onchange="checkFollowStatus()">
+</div>
+
+<div id="shopContent" style="display: none;">
+    <div class="shop-header">
+        <h1 id="shopName">Loading...</h1>
+        <p><strong><span id="shopSpecialty"></span></strong> | <span id="shopLocation"></span></p>
+        <p><i id="shopBio"></i></p>
+
+        <div class="follow-section">
+            <button id="followBtn" class="follow-btn" onclick="toggleFollow()">Follow</button>
+            <span class="follower-count"><span id="followerCountDisplay">0</span> Followers</span>
+        </div>
+    </div>
+
+    <h2>Latest Creations</h2>
+    <div id="portfolioGrid" class="portfolio-grid">
+    </div>
+</div>
+<script src="/js/public-profile.js"></script>
+</body>
+</html>

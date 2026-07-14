@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creator Dashboard</title>
+    <style>
+        #dashboardContent { display: none; }
+        .portfolio-item { border: 1px solid #ccc; padding: 10px; margin-top: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<h2>Karigar Creator Dashboard</h2>
+
+<div id="loginSection">
+    <label for="loginUserId">Enter your User ID to view your dashboard:</label>
+    <input type="number" id="loginUserId">
+    <button onclick="loadDashboard()">Load Dashboard</button>
+</div>
+
+<hr>
+
+<div id="dashboardContent">
+    <h1 id="displayBusinessName">Loading...</h1>
+    <p><strong>Specialty:</strong> <span id="displaySpecialty"></span></p>
+    <p><strong>Location:</strong> <span id="displayLocation"></span></p>
+    <p><strong>About Me:</strong> <span id="displayBio"></span></p>
+
+    <hr>
+
+    <h3>Add to Portfolio</h3>
+    <form id="creationForm">
+        <input type="text" id="creationTitle" placeholder="Artwork/Item Name" required><br><br>
+        <input type="text" id="creationCategory" placeholder="Category (e.g., Resin Art, Suit)" required><br><br>
+        <input type="number" id="creationPrice" placeholder="Price (₹)" required><br><br>
+        <textarea id="creationDescription" rows="3" cols="30" placeholder="Describe your work..." required></textarea><br><br>
+        <input type="text" id="creationImageUrl" placeholder="Image URL (paste a web link for now)"><br><br>
+        <button type="submit">Upload Creation</button>
+    </form>
+
+    <hr>
+
+    <h3>My Portfolio Items</h3>
+    <div id="portfolioList">
+    </div>
+</div>
+
+<script src="/js/creator-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karigar - Creator Shop</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f5; margin: 0; padding: 20px; }
+        .shop-wrapper { max-width: 900px; margin: 0 auto; }
+        .upload-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .form-group { margin-bottom: 15px; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-success { background: #28a745; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn-success:hover { background: #218838; }
+
+        /* Grid Layout for the Marketplace */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card img { max-width: 100%; border-radius: 4px; object-fit: cover; height: 200px; }
+        .price-tag { color: #28a745; font-size: 1.4em; font-weight: bold; margin: 15px 0; }
+        .btn-primary { background: #1a73e8; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn-primary:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+
+<div class="shop-wrapper">
+    <!-- PRODUCT UPLOAD FORM -->
+    <h2>List a New Product</h2>
+    <div class="upload-box">
+        <form id="creationForm">
+            <div class="form-group">
+                <input type="text" id="creationTitle" placeholder="Product Title (e.g., Embroidered Silk Kurta)" required>
+            </div>
+            <div class="form-group">
+                <textarea id="creationDescription" placeholder="Describe the fabric, fit, and custom details..." rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <input type="number" id="creationPrice" placeholder="Price in ₹" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label style="font-weight: bold; color: #555;">Product Image:</label><br>
+                <input type="file" id="creationImage" accept="image/*" style="margin-top: 5px;" required>
+            </div>
+            <button type="submit" class="btn-success" id="uploadBtn">Publish to Marketplace</button>
+        </form>
+    </div>
+
+    <!-- MARKETPLACE GRID -->
+    <h2>Karigar Marketplace</h2>
+    <hr style="border: 0; border-top: 1px solid #ccc; margin-bottom: 20px;">
+
+    <div class="product-grid" id="productGrid">
+        <p style="color: gray;">Loading products...</p>
+    </div>
+</div>
+<script src="/js/navbar.js"></script>
+<script src="/js/shop.js"></script>
+</body>
+</html>

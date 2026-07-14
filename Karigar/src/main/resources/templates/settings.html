@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karigar - Edit Profile</title>
+  <style>
+    body { font-family: sans-serif; background-color: #f4f4f5; margin: 0; padding: 40px 20px; }
+    .settings-wrapper { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    h1 { margin-top: 0; color: #333; text-align: center; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+    input[type="text"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .current-avatar { width: 100px; height: 100px; border-radius: 50%; background: #eee; object-fit: cover; margin-bottom: 10px; display: block; }
+    .btn-primary { background: #1a73e8; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px; }
+    .btn-primary:hover { background: #1557b0; }
+    .btn-secondary { background: #f1f3f4; color: #333; border: 1px solid #ccc; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px; margin-top: 10px; text-decoration: none; display: block; text-align: center; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+<div class="settings-wrapper">
+  <h1>Edit Profile</h1>
+
+  <form id="settingsForm">
+    <div class="form-group" style="text-align: center;">
+      <img id="currentAvatarPreview" class="current-avatar" src="" alt="Avatar Preview" style="display: none; margin: 0 auto 10px auto;">
+      <div id="avatarPlaceholder" class="current-avatar" style="display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 10px auto; color: gray;">👤</div>
+
+      <label for="profileImage">Upload New Profile Picture</label>
+      <input type="file" id="profileImage" accept="image/*">
+    </div>
+
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="e.g., Ayush Gupta" required>
+    </div>
+
+    <button type="submit" class="btn-primary" id="saveBtn">Save Changes</button>
+    <a href="/feed" class="btn-secondary">Cancel & Back to Feed</a>
+  </form>
+</div>
+<script src="/js/navbar.js"></script>
+<script src="/js/settings.js"></script>
+</body>
+</html>

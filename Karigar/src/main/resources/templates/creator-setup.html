@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Creator Profile Setup</title>
+</head>
+<body>
+<h2>Complete Your Creator Profile</h2>
+<p>Welcome, Karigar! Let's set up your shop.</p>
+
+<form id="creatorForm">
+    <div>
+        <label for="userId">Your User ID (from registration):</label><br>
+        <input type="number" id="userId" required>
+    </div>
+    <br>
+    <div>
+        <label for="businessName">Business/Shop Name:</label><br>
+        <input type="text" id="businessName" placeholder="e.g., Gupta's Tailoring" required>
+    </div>
+    <br>
+    <div>
+        <label for="specialty">Specialty:</label><br>
+        <input type="text" id="specialty" placeholder="e.g., Men's Formal Wear, Embroidery" required>
+    </div>
+    <br>
+    <div>
+        <label for="location">City/Location:</label><br>
+        <input type="text" id="location" placeholder="e.g., Lucknow" required>
+    </div>
+    <br>
+    <div>
+        <label for="bio">Short Bio:</label><br>
+        <textarea id="bio" rows="4" cols="30" placeholder="Tell customers about your experience..." required></textarea>
+    </div>
+    <br>
+    <button type="submit">Save Profile</button>
+</form>
+
+<script src="/js/creator-setup.js"></script>
+</body>
+</html>
